@@ -29,10 +29,25 @@ function updateDateTime() {
 
 // D-Day 계산 (예시: 다음 경기일이 2025년 6월 30일)
 function updateCountdown() {
-  const nextRace = new Date("2025-06-30");
+  const target = (window.APP_CONFIG && window.APP_CONFIG.ddayTargetDate)
+    ? window.APP_CONFIG.ddayTargetDate
+    : "2025-06-30";
+
+  // 날짜 차이는 로컬 타임존/시각에 따른 흔들림을 줄이기 위해 "자정 기준"으로 계산
+  const nextRace = new Date(`${target}T00:00:00`);
   const today = new Date();
-  const diff = Math.ceil((nextRace - today) / (1000 * 60 * 60 * 24));
-  document.getElementById("countdown-timer").textContent = `D-${diff}`;
+  const todayAtMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+  const diffDays = Math.round((nextRace - todayAtMidnight) / (1000 * 60 * 60 * 24));
+  const ddayEl = document.getElementById("countdown-timer");
+  if (!ddayEl) return;
+
+  // 관례적으로 과거는 D+N, 미래는 D-N
+  if (diffDays >= 0) {
+    ddayEl.textContent = `D-${diffDays}`;
+  } else {
+    ddayEl.textContent = `D+${Math.abs(diffDays)}`;
+  }
 }
 
 // 실행
