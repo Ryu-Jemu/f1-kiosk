@@ -39,7 +39,7 @@ body {
 .logo-container {
     width: 840px;
     height: 420px;
-    background-image: url("images/landing-image.png");
+    background-image: url("images/웹애플리케이션개발_landing-image.png");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
@@ -134,7 +134,7 @@ body {
 }
 
 .main-image {
-    background-image: url("images/main-image.png");
+    background-image: url("images/웹애플리케이션개발_main-image.png");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
@@ -260,7 +260,7 @@ body {
 }
 
 .back-button {
-    background-image: url("images/back.png");
+    background-image: url("images/웹애플리케이션개발_back.png");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;

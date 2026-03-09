@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (techData[key]) {
           overlayTitle.textContent = techData[key].title;
           overlayDesc.innerHTML = techData[key].desc;
-          overlayImage.src = `images/tec-${key}.jpeg`;  // 이미지 경로
+          overlayImage.src = `images/웹애플리케이션개발_tec-${key}.jpeg`;  // 이미지 경로
           overlayImage.alt = techData[key].title;
           overlayHint.textContent = "(종료하려면 아무 곳이나 누르세요)";
           overlay.classList.add("show");

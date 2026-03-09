@@ -2,63 +2,63 @@ const teams = [
     {
         name: "McLaren",
         color: "#FF8000",
-        logo: "images/logo/logo01.png",
-        car: "images/team/team01.webp",
-        drivers: ["images/driver/driver01-1.webp", "images/driver/driver01-2.webp"]
+        logo: "images/logo/웹애플리케이션개발_logo01.png",
+        car: "images/team/웹애플리케이션개발_team01.webp",
+        drivers: ["images/driver/웹애플리케이션개발_driver01-1.webp", "images/driver/웹애플리케이션개발_driver01-2.webp"]
     },
     {
         name: "Ferrari",
         color: "#DC0000",
-        logo: "images/logo/logo02.png",
-        car: "images/team/team02.webp",
-        drivers: ["images/driver/driver02-1.webp", "images/driver/driver02-2.webp"]
+        logo: "images/logo/웹애플리케이션개발_logo02.png",
+        car: "images/team/웹애플리케이션개발_team02.webp",
+        drivers: ["images/driver/웹애플리케이션개발_driver02-1.webp", "images/driver/웹애플리케이션개발_driver02-2.webp"]
     },
     {
         name: "Red Bull",
         color: "#1E41FF",
-        logo: "images/logo/logo03.png",
-        car: "images/team/team03.webp",
-        drivers: ["images/driver/driver03-1.webp", "images/driver/driver03-2.webp"]
+        logo: "images/logo/웹애플리케이션개발_logo03.png",
+        car: "images/team/웹애플리케이션개발_team03.webp",
+        drivers: ["images/driver/웹애플리케이션개발_driver03-1.webp", "images/driver/웹애플리케이션개발_driver03-2.webp"]
     },
     {
         name: "Mercedes",
         color: "#00D2BE",
-        logo: "images/logo/logo04.png",
-        car: "images/team/team04.webp",
-        drivers: ["images/driver/driver04-1.webp", "images/driver/driver04-2.webp"]
+        logo: "images/logo/웹애플리케이션개발_logo04.png",
+        car: "images/team/웹애플리케이션개발_team04.webp",
+        drivers: ["images/driver/웹애플리케이션개발_driver04-1.webp", "images/driver/웹애플리케이션개발_driver04-2.webp"]
     },
     {
         name: "Aston Martin",
         color: "#006F62",
-        logo: "images/logo/logo05.png",
-        car: "images/team/team05.webp",
-        drivers: ["images/driver/driver05-1.webp", "images/driver/driver05-2.webp"]
+        logo: "images/logo/웹애플리케이션개발_logo05.png",
+        car: "images/team/웹애플리케이션개발_team05.webp",
+        drivers: ["images/driver/웹애플리케이션개발_driver05-1.webp", "images/driver/웹애플리케이션개발_driver05-2.webp"]
     }, {
         name: "Alpine",
         color: "#2293D1",
-        logo: "images/logo/logo06.png",
-        car: "images/team/team06.webp",
-        drivers: ["images/driver/driver06-1.webp", "images/driver/driver06-2.webp"]
+        logo: "images/logo/웹애플리케이션개발_logo06.png",
+        car: "images/team/웹애플리케이션개발_team06.webp",
+        drivers: ["images/driver/웹애플리케이션개발_driver06-1.webp", "images/driver/웹애플리케이션개발_driver06-2.webp"]
     },
     {
         name: "Haas",
         color: "#B6BABD",
-        logo: "images/logo/logo07.png",
-        car: "images/team/team07.webp",
-        drivers: ["images/driver/driver07-1.webp", "images/driver/driver07-2.webp"]
+        logo: "images/logo/웹애플리케이션개발_logo07.png",
+        car: "images/team/웹애플리케이션개발_team07.webp",
+        drivers: ["images/driver/웹애플리케이션개발_driver07-1.webp", "images/driver/웹애플리케이션개발_driver07-2.webp"]
     }, {
         name: "Racing Bulls",
         color: "#6692FF",
-        logo: "images/logo/logo08.png",
-        car: "images/team/team08.webp",
-        drivers: ["images/driver/driver08-1.webp", "images/driver/driver08-2.webp"]
+        logo: "images/logo/웹애플리케이션개발_logo08.png",
+        car: "images/team/웹애플리케이션개발_team08.webp",
+        drivers: ["images/driver/웹애플리케이션개발_driver08-1.webp", "images/driver/웹애플리케이션개발_driver08-2.webp"]
     },
     {
         name: "Williams",
         color: "#00A3E0",
-        logo: "images/logo/logo09.png",
-        car: "images/team/team09.webp",
-        drivers: ["images/driver/driver09-1.webp", "images/driver/driver09-2.webp"]
+        logo: "images/logo/웹애플리케이션개발_logo09.png",
+        car: "images/team/웹애플리케이션개발_team09.webp",
+        drivers: ["images/driver/웹애플리케이션개발_driver09-1.webp", "images/driver/웹애플리케이션개발_driver09-2.webp"]
     },
 
 
@@ -66,9 +66,9 @@ const teams = [
     {
         name: "Kick Sauber",
         color: "#52E252",
-        logo: "images/logo/logo10.png",
-        car: "images/team/team10.webp",
-        drivers: ["images/driver/driver10-1.webp", "images/driver/driver10-2.webp"]
+        logo: "images/logo/웹애플리케이션개발_logo10.png",
+        car: "images/team/웹애플리케이션개발_team10.webp",
+        drivers: ["images/driver/웹애플리케이션개발_driver10-1.webp", "images/driver/웹애플리케이션개발_driver10-2.webp"]
     }
 ];
 
