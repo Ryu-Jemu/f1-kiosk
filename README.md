@@ -1,76 +1,57 @@
-# Kiosk_Front
+# F1 Kiosk · 포뮬러 원 입문 키오스크
 
-F1(Formula One) 정보를 **키오스크 화면(1080×1920)** 기준으로 보여주는 정적(Static) 프론트엔드 프로젝트입니다.  
-랜딩(index) → 메인(main) → 상세(Ranking / Team / Technology / Rule) 페이지로 이동하며, **일정 시간(기본 50초) 무입력 시 자동으로 랜딩으로 복귀**합니다.
+세로형 **1080 × 1920** 화면에서 포뮬러 원 팀과 드라이버, 차량 기술, 기본 경기 규정을 탐색하는 수업 프로젝트입니다. 랜딩에서 시작해 콘텐츠별 화면으로 이동하고, 메인과 상세 화면에서는 50초 동안 클릭이 없으면 랜딩으로 돌아갑니다.
 
-## 데모 / 실행 방법
+<img src="docs/images/technology-overlay.jpg" alt="실제 F1 Kiosk 기술 화면에서 공기역학 설명을 펼친 모습" width="540">
 
-### 1) 가장 간단한 방법
-- `index.html`을 브라우저로 직접 열어도 동작합니다(정적 파일).
-
-### 2) 로컬 서버로 실행(권장)
-정적 리소스 경로/캐싱/라우팅을 안정적으로 테스트하려면 로컬 서버 사용을 권장합니다.
-
-- VS Code: **Live Server** 확장 → `index.html` 우클릭 → “Open with Live Server”
-- 또는 Python:
-  ```bash
-  # 프로젝트 루트(Kiosk_Front)에서
-  python -m http.server 5500
-  ```
-  이후 브라우저에서 `http://localhost:5500/index.html` 접속
-
-## 주요 기능
-
-- **랜딩 페이지**: “Let’s Race!” 버튼으로 메인 페이지 진입 (`index.html`)
-- **메인 페이지**: Ranking / Team / Technology / Rule 페이지로 내비게이션 (`main.html`)
-- **Ranking 페이지**: 현재 **구현 중**(placeholder) (`ranking.html`)
-- **탭 UI + 헤더**: 상단 날짜/시간 표시 및 탭 인디케이터 이동 (`scripts/sketch_tab.js`)
-- **Team 페이지**: 팀 카드 슬라이드(좌/우 화살표), 팀 정보/드라이버 표시 (`team.html`, `scripts/sketch_team.js`)
-- **Technology 페이지**: 항목 클릭 시 오버레이(설명) 표시 (`tec.html`, `scripts/sketch_tec.js`)
-- **Rule 페이지**: 카드 자동 슬라이드 및 사용자 조작 후 자동 재개 (`rule.html`, `scripts/sketch_rule.js`)
-- **무입력 자동 복귀**: 클릭 입력이 없으면 일정 시간 후 `index.html`로 이동 (`scripts/timeout.js`)
+*기술 화면에서 공기역학 카드를 선택한 실제 실행 화면입니다.*
 
 ## 기술 스택
 
-- HTML / CSS / Vanilla JavaScript
-- p5.js (CDN 로드) — 일부 페이지에서 사용
-  - `https://cdn.jsdelivr.net/npm/p5@1.11.8/lib/p5.min.js`
+| 영역 | 기술 | 역할 |
+|---|---|---|
+| 화면 | HTML, CSS | 세로형 레이아웃과 페이지별 콘텐츠 |
+| 상호작용 | Vanilla JavaScript | 카드 전환, 설명 오버레이, 날짜 표시와 자동 복귀 |
+| 그래픽·글꼴 | p5.js, Google Fonts | 시각 요소와 타이포그래피 리소스 |
 
-## 폴더 구조
+## 화면 흐름
 
-```text
-Kiosk_Front/
-├─ index.html              # 랜딩
-├─ main.html               # 메인
-├─ ranking.html            # Ranking (구현 중)
-├─ team.html               # 팀
-├─ tec.html                # 기술(Technology)
-├─ rule.html               # 규정(Rule)
-├─ style.css               # 공통 스타일
-├─ scripts/
-│  ├─ config.js            # 전역 설정(APP_CONFIG)
-│  ├─ timeout.js           # 무입력 타이머 → 랜딩 복귀
-│  ├─ sketch_tab.js        # 탭 인디케이터 + 날짜/시간 + D-Day
-│  ├─ sketch_team.js       # 팀 카드 렌더/전환
-│  ├─ sketch_tec.js        # 기술 오버레이/설명
-│  └─ sketch_rule.js       # 규정 카드 슬라이드
-└─ images/                 # 로고/팀/드라이버/배경 이미지
+```mermaid
+flowchart LR
+    Landing["랜딩"] --> Main["메인 메뉴"]
+    Main --> Team["팀·드라이버"]
+    Main --> Tech["기술 오버레이"]
+    Main --> Rule["규정 슬라이드"]
+    Main --> Ranking["Ranking 화면 틀"]
+    Main -. "메인·상세 50초 무입력" .-> Landing
 ```
 
-## 페이지 흐름
+| 화면 | 구현 |
+|---|---|
+| [메인](main.html) | 팀·기술·규정·Ranking 이동 |
+| [Team](team.html) | 좌우 화살표로 팀 카드, 드라이버 정보와 차량 예시 전환 |
+| [Technology](tec.html) | 공기역학·섀시·타이어 등 주제별 설명 오버레이 |
+| [Rule](rule.html) | 경기·시즌 규정과 자동 전환 카드 |
+| [Ranking](ranking.html) | Ranking 레이아웃과 정보 안내가 있는 화면. 순위 데이터 연동은 구현 범위 밖입니다. |
 
-- `index.html` → `main.html`
-- `main.html` → `ranking.html` / `team.html` / `tec.html` / `rule.html`
-- 각 상세 페이지 상단 탭으로 서로 이동 가능
-- 어디서든 무입력(기본 50초) 시 `index.html`로 복귀
+## 실행 방법
 
-## 설정 포인트
+```sh
+git clone https://github.com/Ryu-Jemu/f1-kiosk.git
+cd f1-kiosk
+python3 -m http.server 5500 --bind 127.0.0.1
+```
 
-- 무입력 복귀 시간: `scripts/timeout.js`의 `setTimeout(..., 50000)` 값을 조정
-- “다음 경기까지” D-Day 기준일: `scripts/config.js`의 `APP_CONFIG.ddayTargetDate` 값을 수정
-  - ISO 8601 형식 권장: `YYYY-MM-DD`
+브라우저에서 `http://127.0.0.1:5500/`을 열고 **Let's Race!**를 누릅니다. 일부 그래픽과 글꼴은 외부 CDN을 사용합니다. 차량·팀 정보와 경기 카운트다운은 코드에 들어 있는 시연용 콘텐츠입니다.
 
-## 라이선스 / 크레딧
+## 프로젝트 구성
 
-- p5.js는 오픈소스 라이브러리입니다. 자세한 내용은 p5.js 공식 문서를 참고하세요.
-- 이미지/아이콘/영상 출처가 있다면 `CREDITS` 섹션에 명시하는 것을 권장합니다.
+| 경로 | 내용 |
+|---|---|
+| [`index.html`](index.html) · [`main.html`](main.html) | 시작 화면과 메뉴 |
+| [`style.css`](style.css) | 화면 배치, 카드와 공통 스타일 |
+| [`scripts/`](scripts/) | 팀 전환, 기술 오버레이, 규정 슬라이드와 복귀 타이머 |
+| [`images/`](images/) | 키오스크에서 사용한 기존 미디어 |
+| [`docs/images/`](docs/images/) | 키오스크 실행 캡처 |
+
+무입력 시간은 `scripts/웹애플리케이션개발_Resettimer.js`에, 공통 D-day 기준일은 `scripts/웹애플리케이션개발_Kiosk_Front.js`에 있습니다. 포뮬러 원과 팀 이름·이미지는 화면의 설명 자료로 사용하며, 해당 브랜드와 팀의 권리는 각 권리자에게 있습니다.
